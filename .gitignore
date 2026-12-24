@@ -1,0 +1,78 @@
+# 환경변수와 인증정보
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*appkey*
+*appsecret*
+*secretkey*
+*access_token*
+token.json
+tokens.json
+token_cache*
+credentials*.json
+
+# 데이터베이스
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# 로그
+/logs/
+*.log
+*.log.*
+
+# 데이터
+/data/
+*.csv
+*.parquet
+*.feather
+*.xlsx
+*.h5
+
+# 학습된 모델
+/models/
+/artifacts/
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.pt
+*.pth
+*.lgb
+
+# 가상환경
+.venv/
+venv/
+env/
+
+# 캐시와 빌드 결과
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# IDE와 개발 도구 설정
+.vscode/
+.idea/
+.claude/
+*.code-workspace
+
+# 운영체제
+Thumbs.db
+desktop.ini
+.DS_Store
