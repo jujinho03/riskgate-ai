@@ -19,3 +19,7 @@ class NotReadyError(RiskGateError):
 
 class InvariantError(RiskGateError):
     """수량 불변식이 깨졌다. 운용 중이라면 전체 주문 중지 사유다."""
+
+
+class TransitionError(RiskGateError):
+    """주문 상태 전이표에 없는 변경이거나, 누적 체결량이 규칙에 맞지 않는다."""

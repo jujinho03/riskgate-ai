@@ -41,6 +41,14 @@ class Policy:
     entry_at: time = time(9, 5)
     entry_until: time = time(9, 6)
 
+    # 청산과 취소 (§3.1, §6.1)
+    exit_at: time = time(15, 10)
+    exit_cancel_at: time = time(15, 11)
+    residual_at: time = time(15, 15)
+    residual_cancel_at: time = time(15, 16)
+    recovery_cancel_after: timedelta = timedelta(seconds=60)
+    min_time_to_close: timedelta = timedelta(minutes=1)
+
 
 FA100 = Policy()
 

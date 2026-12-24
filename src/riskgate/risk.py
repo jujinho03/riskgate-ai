@@ -1,7 +1,7 @@
 """독립 위험 심사와 운용용 정수 수량 (FA-100 §6, §7).
 
-고정 규칙을 먼저 적용하고 AI는 그 결과를 0으로 만들 수만 있다. 매도 심사는 이 단계의
-범위가 아니므로 구현하지 않았다.
+고정 규칙을 먼저 적용하고 AI는 그 결과를 0으로 만들 수만 있다. 매도 심사는 AI를 쓰지
+않으므로 exits.py에 따로 둔다.
 """
 
 from collections.abc import Iterable, Mapping
@@ -186,8 +186,14 @@ def _decision(target: int, final: int) -> Decision:
 # ---------------------------------------------------------------- 호가 품질
 
 
-def _quote_problems(quote: Quote | None, now: datetime, policy: Policy) -> tuple[str, ...]:
-    """호가 자체의 유효성과 최신성. 종목 간 시차와 스프레드는 따로 본다."""
+def _quote_problems(
+    quote: Quote | None, now: datetime, policy: Policy, *, selling: bool = False
+) -> tuple[str, ...]:
+    """호가 자체의 유효성과 최신성. 종목 간 시차와 스프레드는 따로 본다.
+
+    매도에 필요한 반대 호가는 매수호가다(§6.1). 상한가처럼 매도호가와 매도잔량이 모두
+    0이면 매도할 때만 매도호가 없이 검사한다. 한쪽만 0이면 잘못된 호가로 본다.
+    """
     if quote is None:
         return ("QUOTE_MISSING",)
     if quote.state is MarketState.HALTED:
@@ -195,11 +201,13 @@ def _quote_problems(quote: Quote | None, now: datetime, policy: Policy) -> tuple
     if quote.state is not MarketState.OPEN:
         return ("MARKET_STATE_UNKNOWN",)
     problems = []
-    if min(quote.bid, quote.ask, quote.bid_size, quote.ask_size) <= 0 or quote.ask < quote.bid:
+    no_ask = selling and quote.ask == quote.ask_size == 0
+    ask, ask_size = (quote.bid, 1) if no_ask else (quote.ask, quote.ask_size)
+    if min(quote.bid, ask, quote.bid_size, ask_size) <= 0 or ask < quote.bid:
         problems.append("QUOTE_INVALID")
     elif any(
         price % quote.tick_size or not quote.lower_limit <= price <= quote.upper_limit
-        for price in (quote.bid, quote.ask)
+        for price in (quote.bid, ask)
     ):
         problems.append("PRICE_RULE")
     event, received = quote.quote_event_at, quote.quote_received_at
