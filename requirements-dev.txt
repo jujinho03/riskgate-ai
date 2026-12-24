@@ -1,0 +1,7 @@
+# 시험용. 판단 핵심은 Python 표준 라이브러리만 쓴다.
+colorama==0.4.6 ; sys_platform == "win32"
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.1
+pytest==9.2.0

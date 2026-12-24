@@ -1,0 +1,11 @@
+[project]
+name = "riskgate-ai"
+version = "0.1.0"
+description = "모의투자 전용 자율매매 에이전트의 판단 핵심"
+requires-python = ">=3.13"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
